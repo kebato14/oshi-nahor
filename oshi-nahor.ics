@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Oshi Nahor//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:oshi-nahor-20261213@invitation
+DTSTAMP:20261208T000000Z
+DTSTART:20261213T030000Z
+DTEND:20261213T050000Z
+SUMMARY:Оши наҳор — семьи Алиакбаровых и Хикматовых
+DESCRIPTION:Семьи Алиакбаровых и Хикматовых приглашают на традиционный оши наҳор. Начало в 08:00 по времени Душанбе.
+LOCATION:Национальная чайхана «Кохи Навруз»\, пр. Исмоили Сомони 14/2\, Душанбе\, Таджикистан
+GEO:38.582662;68.768733
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:Завтра оши наҳор в 08:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

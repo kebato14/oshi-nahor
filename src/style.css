@@ -215,8 +215,15 @@ a { color: inherit; }
 .rm .intro__names > *, .rm .intro__from, .rm .intro__invite, .rm .intro__date, .rm .intro__city, .rm .intro__btn { visibility: visible; }
 
 /* ───────── Музыка ───────── */
+.topbar { position: fixed; z-index: 30; top: max(env(safe-area-inset-top), 14px); right: 14px; display: flex; gap: 8px; align-items: center; }
+.lang { display: inline-flex; height: 40px; padding: 3px; border-radius: 999px; border: 1px solid rgba(184, 147, 90, .55);
+  background: rgba(251, 247, 240, .72); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
+.lang button { border: 0; background: transparent; color: var(--emerald); cursor: pointer; padding: 0 11px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; transition: background-color .3s, color .3s; }
+.lang button[aria-pressed="true"] { background: var(--emerald); color: var(--ivory); }
+.lang button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .music {
-  position: fixed; z-index: 30; top: max(env(safe-area-inset-top), 14px); right: 14px;
+  position: relative;
   display: inline-flex; align-items: center; gap: 8px;
   height: 40px; padding: 0 14px 0 12px; border-radius: 999px;
   border: 1px solid rgba(184, 147, 90, .55);
@@ -232,7 +239,7 @@ a { color: inherit; }
 .music.is-on .music__bars i:nth-child(3) { animation-delay: -.6s; }
 .music.is-on .music__bars i:nth-child(4) { animation-delay: -.9s; }
 @keyframes bar { 0%, 100% { height: 3px; } 50% { height: 14px; } }
-@media (max-width: 380px) { .music__label { display: none; } .music { padding: 0 12px; } }
+@media (max-width: 440px) { .music__label { display: none; } .music { padding: 0 12px; } }
 
 /* ───────── Секции ───────── */
 .sec { position: relative; padding: clamp(80px, 14vh, 160px) var(--gutter); }

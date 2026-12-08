@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Oshi Nahor//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:oshi-nahor-tj-20261213@invitation
+DTSTAMP:20261208T000000Z
+DTSTART:20261213T030000Z
+DTEND:20261213T050000Z
+SUMMARY:Оши наҳор — оилаҳои Алиакбаровҳо ва Ҳикматовҳо
+DESCRIPTION:Оилаҳои Алиакбаровҳо ва Ҳикматовҳо Шуморо ба оши наҳори анъанавӣ даъват менамоянд. Оғоз соати 08:00 бо вақти Душанбе.
+LOCATION:Чойхонаи миллии «Кохи Наврӯз»\, хиёбони Исмоили Сомонӣ 14/2\, Душанбе\, Тоҷикистон
+GEO:38.582662;68.768733
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:Пагоҳ оши наҳор соати 08:00
+END:VALARM
+END:VEVENT
+END:VCALENDAR

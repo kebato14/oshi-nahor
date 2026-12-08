@@ -8,6 +8,7 @@ import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cornerSVG, rosetteSVG, starSVG, ruleSVG, girihTile, star8Path, C } from './ornaments.js';
+import { T, detectLang } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
 // не «замораживаем» анимации при редких кадрах (слабые телефоны, фоновые вкладки)
@@ -15,21 +16,21 @@ gsap.ticker.lagSmoothing(0);
 
 /* ───────── Данные события ───────── */
 const EVENT = {
-  title: 'Оши наҳор — семьи Алиакбаровых и Хикматовых',
   start: Date.UTC(2026, 11, 13, 3, 0, 0), // 08:00 Душанбе (UTC+5)
   end: Date.UTC(2026, 11, 13, 5, 0, 0),   // 10:00 Душанбе
-  place: 'Национальная чайхана «Кохи Навруз», пр. Исмоили Сомони 14/2, Душанбе, Таджикистан',
   lat: 38.582662, lon: 68.768733,
 };
 const CREDITS = [
-  ['Фасад, заставка', 'Эраҷ Амон', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Бинои_умумии_Кохи_Наврӯз.jpg'],
-  ['Центральный портал', 'Шухрат Саъдиев', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Здания_города_Душанбе_(6).jpg'],
-  ['Фасад', 'Нурмуҳаммад Шамс', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Кохи_Наврӯз.jpg'],
-  ['Зал «Гулистон»', 'Zosya95', 'CC0', 'https://commons.wikimedia.org/wiki/File:%22Guliston%22_hall,_Navruz_Palace.jpg'],
-  ['Купол', 'Шухрат Саъдиев', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Наврузгох.jpg'],
-  ['Ротонда', 'Adam Harangozó', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kokhi_Navruz.jpg'],
-  ['Музыка: дутар', 'Устад Гада Мохаммад', 'общественное достояние', 'https://commons.wikimedia.org/wiki/File:Ustad_Gada_Mohammad_-_Rababa.ogg'],
+  ['Эраҷ Амон', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Бинои_умумии_Кохи_Наврӯз.jpg'],
+  ['Шухрат Саъдиев', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Здания_города_Душанбе_(6).jpg'],
+  ['Нурмуҳаммад Шамс', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Кохи_Наврӯз.jpg'],
+  ['Zosya95', 'CC0', 'https://commons.wikimedia.org/wiki/File:%22Guliston%22_hall,_Navruz_Palace.jpg'],
+  ['Шухрат Саъдиев', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Наврузгох.jpg'],
+  ['Adam Harangozó', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Kokhi_Navruz.jpg'],
+  ['Устад Гада Мохаммад', null, 'https://commons.wikimedia.org/wiki/File:Ustad_Gada_Mohammad_-_Rababa.ogg'],
 ];
+let lang = detectLang();
+let L = T[lang];
 
 /* ───────── Возможности устройства ───────── */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,21 +61,44 @@ document.getElementById('veilStar').setAttribute('d', star8Path(46));
 const ll = `${EVENT.lat},${EVENT.lon}`;
 document.getElementById('mapBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ll)}`;
 document.getElementById('routeBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ll)}`;
-const gcal = new URL('https://calendar.google.com/calendar/render');
 const z = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-gcal.search = new URLSearchParams({
-  action: 'TEMPLATE', text: EVENT.title, dates: `${z(EVENT.start)}/${z(EVENT.end)}`,
-  details: 'Семьи Алиакбаровых и Хикматовых приглашают на традиционный оши наҳор. Начало в 08:00 по времени Душанбе.',
-  location: EVENT.place,
-}).toString();
-document.getElementById('gcalLink').href = gcal.toString();
-// На Android основная кнопка ведёт в Google Календарь, на остальных — файл .ics
-if (/android/i.test(navigator.userAgent)) {
-  const b = document.getElementById('calBtn');
-  b.href = gcal.toString(); b.removeAttribute('download'); b.target = '_blank'; b.rel = 'noopener';
+const calBtn = document.getElementById('calBtn');
+const icsLink = document.getElementById('icsLink');
+const icsBase = calBtn.getAttribute('href'); // ./oshi-nahor.ics или ../oshi-nahor.ics на странице /tj/
+const isAndroid = /android/i.test(navigator.userAgent);
+function applyLinks() {
+  const gcal = new URL('https://calendar.google.com/calendar/render');
+  gcal.search = new URLSearchParams({
+    action: 'TEMPLATE', text: L.calTitle, dates: `${z(EVENT.start)}/${z(EVENT.end)}`, details: L.calDetails, location: L.calPlace,
+  }).toString();
+  document.getElementById('gcalLink').href = gcal.toString();
+  const ics = icsBase.replace('oshi-nahor.ics', L.ics);
+  icsLink.href = ics; icsLink.setAttribute('download', L.ics);
+  // На Android основная кнопка ведёт в Google Календарь, на остальных — файл .ics
+  if (isAndroid) { calBtn.href = gcal.toString(); calBtn.removeAttribute('download'); calBtn.target = '_blank'; calBtn.rel = 'noopener'; }
+  else { calBtn.href = ics; calBtn.setAttribute('download', L.ics); }
+  document.getElementById('credits').innerHTML = CREDITS.map(([who, lic, url], i) =>
+    `<li>${L.cr[i]} — ${who}, <a href="${url}" target="_blank" rel="noopener">${lic || L.pd}</a>, Wikimedia Commons</li>`).join('');
 }
-document.getElementById('credits').innerHTML = CREDITS.map(([what, who, lic, url]) =>
-  `<li>${what} — ${who}, <a href="${url}" target="_blank" rel="noopener">${lic}</a>, Wikimedia Commons</li>`).join('');
+
+/* ───────── Язык ───────── */
+function applyLang(next, save) {
+  lang = next; L = T[lang];
+  document.documentElement.lang = L.htmlLang;
+  document.title = L.title;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = L[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = L[el.dataset.i18nHtml]; });
+  document.querySelectorAll('#calDow span').forEach((el, i) => { el.textContent = L.dow[i]; });
+  document.querySelector('.cal').setAttribute('aria-label', L.calAria);
+  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  applyLinks();
+  if (typeof setMusicUI === 'function') setMusicUI(playing);
+  if (typeof tick === 'function') tick(true);
+  if (save) { try { localStorage.setItem('lang', lang); } catch {} }
+  ScrollTrigger.refresh();
+}
+document.querySelectorAll('.lang button').forEach((b) =>
+  b.addEventListener('click', () => { if (b.dataset.lang !== lang) applyLang(b.dataset.lang, true); }));
 
 /* ───────── Календарь ───────── */
 (function buildCalendar() {
@@ -99,7 +123,6 @@ const plural = (n, [one, few, many]) => {
   if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
   return many;
 };
-const WORDS = { d: ['день', 'дня', 'дней'], h: ['час', 'часа', 'часов'], m: ['минута', 'минуты', 'минут'], s: ['секунда', 'секунды', 'секунд'] };
 function tick() {
   const now = Date.now();
   const row = document.getElementById('countRow');
@@ -112,32 +135,30 @@ function tick() {
       const n = document.querySelector(`[data-u="${k}"]`);
       const txt = k === 'd' ? String(v[k]) : String(v[k]).padStart(2, '0');
       if (n.textContent !== txt) n.textContent = txt;
-      document.querySelector(`[data-l="${k}"]`).textContent = plural(v[k], WORDS[k]);
+      document.querySelector(`[data-l="${k}"]`).textContent = plural(v[k], L.units[k]);
     }
     return;
   }
   row.hidden = true; msg.hidden = false;
   if (now < EVENT.end) {
-    label.textContent = 'Торжество уже началось';
-    msg.textContent = 'Ждём вас в «Кохи Навруз» до 10:00';
+    label.textContent = L.duringL;
+    msg.textContent = L.duringM;
   } else {
-    label.textContent = 'Торжество состоялось';
-    msg.textContent = 'Благодарим всех, кто разделил с нами этот день';
-    clearInterval(timer);
+    label.textContent = L.afterL;
+    msg.textContent = L.afterM;
   }
 }
-tick();
-const timer = setInterval(tick, 1000);
+setInterval(tick, 1000);
 
 /* ───────── Музыка ───────── */
 const audio = document.getElementById('bgm');
 const mBtn = document.getElementById('musicBtn');
-let playing = false;
+var playing = false;
 function setMusicUI(on) {
   playing = on;
   mBtn.classList.toggle('is-on', on);
   mBtn.setAttribute('aria-pressed', String(on));
-  mBtn.setAttribute('aria-label', on ? 'Выключить музыку' : 'Включить музыку');
+  mBtn.setAttribute('aria-label', on ? L.musicOff : L.musicOn);
 }
 function playMusic() {
   audio.volume = 0;
@@ -156,6 +177,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && playing) audio.pause();
   else if (!document.hidden && playing) audio.play().catch(() => setMusicUI(false));
 });
+
+applyLang(lang, false);
 
 /* ───────── 3D-сцена (лениво) ───────── */
 let scene3d = null;

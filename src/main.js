@@ -10,10 +10,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cornerSVG, rosetteSVG, starSVG, ruleSVG, girihTile, star8Path, C } from './ornaments.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// не «замораживаем» анимации при редких кадрах (слабые телефоны, фоновые вкладки)
+gsap.ticker.lagSmoothing(0);
 
 /* ───────── Данные события ───────── */
 const EVENT = {
-  title: 'Оши наҳор — Мехрубон & Дильноза',
+  title: 'Оши наҳор — семьи Алиакбаровых и Хикматовых',
   start: Date.UTC(2026, 11, 13, 3, 0, 0), // 08:00 Душанбе (UTC+5)
   end: Date.UTC(2026, 11, 13, 5, 0, 0),   // 10:00 Душанбе
   place: 'Национальная чайхана «Кохи Навруз», пр. Исмоили Сомони 14/2, Душанбе, Таджикистан',
@@ -62,7 +64,7 @@ const gcal = new URL('https://calendar.google.com/calendar/render');
 const z = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 gcal.search = new URLSearchParams({
   action: 'TEMPLATE', text: EVENT.title, dates: `${z(EVENT.start)}/${z(EVENT.end)}`,
-  details: 'Традиционный оши наҳор в честь бракосочетания Мехрубона Алиакбарова и Дильнозы Хикматовой.',
+  details: 'Семьи Алиакбаровых и Хикматовых приглашают на традиционный оши наҳор. Начало в 08:00 по времени Душанбе.',
   location: EVENT.place,
 }).toString();
 document.getElementById('gcalLink').href = gcal.toString();
@@ -230,7 +232,7 @@ function playIntro() {
       { yPercent: 0, autoAlpha: 1, rotateX: 0, filter: 'blur(0px)', duration: 1.8, stagger: 0.07 }, 2.2)
     .fromTo('.intro__head .rule-star', { scaleX: 0, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: 1.6 }, 2.9)
     .fromTo('.intro__card', { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 2 }, 2.7)
-    .fromTo('.intro__names > *', { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.6, stagger: 0.14 }, 3.1)
+    .fromTo(['.intro__from', '.intro__names > *', '.intro__invite'], { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.6, stagger: 0.14 }, 3.0)
     .fromTo(['.intro__date', '.intro__city'], { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4, stagger: 0.12 }, 3.5)
     .fromTo('.intro__btn', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.4 }, 3.8);
   // мягкая «дышащая» камера после появления
@@ -354,3 +356,8 @@ window.scrollTo(0, 0);
 playIntro();
 // 3D подгружаем после первого кадра, чтобы не задерживать заставку
 requestAnimationFrame(() => setTimeout(init3D, 120));
+
+// Только для локальной проверки (в сборку не попадает): ?open — авто-открытие, ?scroll=N — прокрутка
+if (import.meta.env.DEV && /[?&]open/.test(location.search)) {
+  setTimeout(() => { openInvitation(); const m = location.search.match(/scroll=(\d+)/); if (m) setTimeout(() => window.scrollTo(0, +m[1]), 3000); }, 5000);
+}

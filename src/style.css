@@ -194,23 +194,25 @@ a { color: inherit; }
 .intro__card { width: min(560px, 100%); position: relative; z-index: 2; transform-origin: 50% 100%; }
 .intro__card .mihrab__body { padding-bottom: max(env(safe-area-inset-bottom), 30px); }
 .intro__names { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--emerald-ink);
-  font-size: clamp(38px, 10.5vw, 64px); line-height: 1.0; display: flex; flex-direction: column; align-items: center; }
+  font-size: clamp(36px, 10vw, 60px); line-height: 1.0; display: flex; flex-direction: column; align-items: center; }
 .intro__names .nm { display: block; }
 .amp { font-family: var(--serif); font-style: italic; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: .8em; line-height: 1.1; display: block; }
-.intro__date { margin: .9rem 0 0; font-family: var(--serif); font-size: clamp(20px, 5vw, 26px); letter-spacing: .08em; color: #2e3a33; }
+.intro__from { margin: 0 0 .3rem; font-size: 11px; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); }
+.intro__invite { margin: .55rem 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 5vw, 26px); color: var(--emerald); }
+.intro__date { margin: .7rem 0 0; font-family: var(--serif); font-size: clamp(20px, 5vw, 26px); letter-spacing: .08em; color: #2e3a33; }
 .intro__city { margin: .15rem 0 1.25rem; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); }
 .intro__btn { width: min(320px, 100%); }
 
-.intro__veil { position: absolute; inset: 0; z-index: 20; background: var(--paper); display: grid; place-items: center; pointer-events: none; }
+.intro__veil { animation: veilOut .8s 5s forwards; position: absolute; inset: 0; z-index: 20; background: var(--paper); display: grid; place-items: center; pointer-events: none; }
 .veil-star { width: 120px; height: 120px; overflow: visible; }
 .veil-star path { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
 #veilStar { stroke-dasharray: 1; }
 
 /* Начальные состояния (только при JS) */
 .js .corner, .js .intro__head .rule-star, .js .intro__card, .js .intro__kicker, .js .intro__title .ch,
-.js .intro__names > *, .js .intro__date, .js .intro__city, .js .intro__btn { visibility: hidden; }
+.js .intro__names > *, .js .intro__from, .js .intro__invite, .js .intro__date, .js .intro__city, .js .intro__btn { visibility: hidden; }
 .rm .corner, .rm .intro__head .rule-star, .rm .intro__card, .rm .intro__kicker, .rm .intro__title .ch,
-.rm .intro__names > *, .rm .intro__date, .rm .intro__city, .rm .intro__btn { visibility: visible; }
+.rm .intro__names > *, .rm .intro__from, .rm .intro__invite, .rm .intro__date, .rm .intro__city, .rm .intro__btn { visibility: visible; }
 
 /* ───────── Музыка ───────── */
 .music {
@@ -244,9 +246,11 @@ a { color: inherit; }
 .invite__card { width: min(620px, 100%); justify-self: center; position: relative; z-index: 2; }
 @media (max-width: 899px) { .invite__card { order: -1; } .invite__photo { width: min(78%, 420px); aspect-ratio: 3 / 4; } }
 .invite .kicker { margin-bottom: 1.2rem; }
-.couple { margin: 1.6rem 0 0; }
+.couple { margin: .4rem 0 0; }
+.couple__k { margin: 0 0 .5rem; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 5.5vw, 32px); color: var(--gold); }
+.lead--after { margin-top: 1.6rem; }
 .couple__name { margin: 0; font-family: var(--serif); color: var(--emerald-ink); line-height: 1; }
-.couple__name .fn { display: block; font-style: italic; font-weight: 500; font-size: clamp(46px, 12vw, 84px); }
+.couple__name .fn { display: block; font-style: italic; font-weight: 500; font-size: clamp(42px, 11vw, 80px); }
 .couple__name .ln { display: block; font-weight: 500; font-size: clamp(24px, 6vw, 36px); letter-spacing: .06em; margin-top: .2em; color: #2f4a41; }
 .couple__amp { display: flex; align-items: center; gap: 16px; justify-content: center; margin: .9rem 0 .7rem; }
 .couple__amp .amp { font-size: clamp(42px, 10vw, 64px); line-height: 1; }
@@ -371,11 +375,14 @@ a { color: inherit; }
 @media (min-aspect-ratio: 4/5) {
   .intro__card { width: min(760px, 92vw); }
   .intro__title { font-size: clamp(48px, 9vw, 128px); }
-  .intro__names { flex-direction: row; gap: .3em; align-items: baseline; }
+  .intro__names { flex-direction: row; gap: .3em; align-items: baseline; font-size: clamp(30px, min(5.4vh, 3.6vw), 54px); }
   .intro__names .amp { display: inline; }
 }
 @media (min-aspect-ratio: 4/5) and (max-height: 820px) {
   .intro__title { font-size: clamp(48px, 11vh, 120px); }
-  .intro__names { font-size: clamp(32px, 6.5vh, 58px); }
+  .intro__names { font-size: clamp(30px, min(5.4vh, 3.6vw), 54px); }
   .mihrab__top { height: clamp(50px, 10vh, 100px); }
 }
+
+/* страховка: вуаль исчезает, даже если скрипт не успел */
+@keyframes veilOut { to { opacity: 0; visibility: hidden; } }

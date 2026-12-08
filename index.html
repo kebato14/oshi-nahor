@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Оши наҳор · Мехрубон &amp; Дильноза</title>
+  <meta name="description" content="Приглашение на традиционный оши наҳор. 13 декабря 2026, 08:00–10:00. Национальная чайхана «Кохи Навруз», Душанбе." />
+  <meta name="theme-color" content="#0d3b31" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Оши наҳор · Мехрубон &amp; Дильноза" />
+  <meta property="og:description" content="13 декабря 2026 · 08:00–10:00 · «Кохи Навруз», Душанбе. Приглашаем вас разделить с нами радость этого дня." />
+  <meta property="og:url" content="%VITE_SITE_URL%" />
+  <meta property="og:image" content="%VITE_SITE_URL%og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Оши наҳор — Мехрубон и Дильноза, 13 декабря 2026, Кохи Навруз" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="%VITE_SITE_URL%og.jpg" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preload" as="image" href="./img/hero-m-1100.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high" />
+  <link rel="preload" as="image" href="./img/hero-1400.webp" media="(min-aspect-ratio: 4/5) and (max-width: 1400px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="./img/hero-2400.webp" media="(min-aspect-ratio: 4/5) and (min-width: 1401px)" fetchpriority="high" />
+  <script>
+    // Заставка показывается при каждом открытии: всегда начинаем сверху
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body class="is-locked">
+  <!-- ═════════════ ЗАСТАВКА ═════════════ -->
+  <section id="intro" class="intro" aria-label="Заставка">
+    <div class="intro__stage">
+      <div class="intro__photo" data-depth="-0.6">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="./img/hero-m-1100.webp" />
+          <img src="./img/hero-1400.webp" srcset="./img/hero-1400.webp 1400w, ./img/hero-2400.webp 2400w" sizes="100vw"
+               alt="Передний фасад комплекса «Кохи Навруз» в Душанбе" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+      <div class="intro__light" aria-hidden="true"></div>
+      <div class="intro__shade" aria-hidden="true"></div>
+    </div>
+
+    <div class="intro__front">
+      <div class="corner corner--l" data-depth="1.3" aria-hidden="true"></div>
+      <div class="corner corner--r" data-depth="1.3" aria-hidden="true"></div>
+
+      <header class="intro__head" data-depth="0.5">
+        <p class="kicker intro__kicker"><span>Свадебное приглашение</span></p>
+        <h1 class="intro__title" aria-label="Оши наҳор">
+          <span class="t-line">ОШИ</span> <span class="t-line">НАҲОР</span>
+        </h1>
+        <div class="rule-star" aria-hidden="true"></div>
+      </header>
+
+      <div class="intro__card" data-depth="0.25">
+        <div class="mihrab">
+          <svg class="mihrab__top" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+            <path class="mihrab__fill" d="M0 120V96A26 26 0 0 1 52 84A30 30 0 0 1 108 64A34 34 0 0 1 162 40C180 34 192 20 200 0C208 20 220 34 238 40A34 34 0 0 1 292 64A30 30 0 0 1 348 84A26 26 0 0 1 400 96V120Z"/>
+            <path class="mihrab__line" d="M10 120V104A24 24 0 0 1 58 93A28 28 0 0 1 112 74A32 32 0 0 1 164 51C181 45 192 32 200 14C208 32 219 45 236 51A32 32 0 0 1 288 74A28 28 0 0 1 342 93A24 24 0 0 1 390 104V120"/>
+          </svg>
+          <div class="mihrab__body">
+            <p class="intro__names">
+              <span class="nm">Мехрубон</span>
+              <span class="amp">&amp;</span>
+              <span class="nm">Дильноза</span>
+            </p>
+            <p class="intro__date">13 декабря 2026</p>
+            <p class="intro__city">Душанбе, Таджикистан</p>
+            <button class="btn btn--emerald intro__btn" id="openBtn" type="button">
+              <span>Открыть приглашение</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro__veil" aria-hidden="true">
+      <svg viewBox="-60 -60 120 120" class="veil-star"><path id="veilStar" pathLength="1" /></svg>
+    </div>
+  </section>
+
+  <!-- 3D-слой (Three.js) -->
+  <canvas id="gl" class="gl" aria-hidden="true"></canvas>
+
+  <!-- Кнопка музыки -->
+  <button id="musicBtn" class="music" type="button" aria-label="Включить музыку" aria-pressed="false">
+    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music__label">музыка</span>
+  </button>
+  <audio id="bgm" src="./audio/dutar.m4a" preload="none" loop></audio>
+
+  <!-- ═════════════ ОСНОВНОЕ ПРИГЛАШЕНИЕ ═════════════ -->
+  <main id="main" class="main" aria-hidden="true">
+
+    <!-- Приглашение -->
+    <section class="sec invite" id="invite">
+      <div class="invite__photo reveal-clip" data-speed="0.85">
+        <img src="./img/portal-900.webp" srcset="./img/portal-900.webp 900w, ./img/portal-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 92vw"
+             alt="Центральный портал «Кохи Навруз»" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="invite__card">
+        <div class="mihrab mihrab--page">
+          <svg class="mihrab__top" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+            <path class="mihrab__fill" d="M0 120V96A26 26 0 0 1 52 84A30 30 0 0 1 108 64A34 34 0 0 1 162 40C180 34 192 20 200 0C208 20 220 34 238 40A34 34 0 0 1 292 64A30 30 0 0 1 348 84A26 26 0 0 1 400 96V120Z"/>
+            <path class="mihrab__line" d="M10 120V104A24 24 0 0 1 58 93A28 28 0 0 1 112 74A32 32 0 0 1 164 51C181 45 192 32 200 14C208 32 219 45 236 51A32 32 0 0 1 288 74A28 28 0 0 1 342 93A24 24 0 0 1 390 104V120"/>
+          </svg>
+          <div class="mihrab__body">
+            <p class="kicker r-up">Дорогие гости!</p>
+            <p class="lead r-up">С большой радостью приглашаем вас на традиционный <em>оши наҳор</em> в&nbsp;честь бракосочетания наших детей.</p>
+
+            <div class="couple">
+              <p class="couple__name r-name"><span class="fn">Мехрубон</span> <span class="ln">Алиакбаров</span></p>
+              <div class="couple__amp r-up" aria-hidden="true"><span class="ln-gold"></span><span class="amp">&amp;</span><span class="ln-gold"></span></div>
+              <span class="sr-only">и</span>
+              <p class="couple__name r-name"><span class="fn">Дильноза</span> <span class="ln">Хикматова</span></p>
+            </div>
+
+            <p class="lead lead--it r-up">Будем рады разделить с вами радость этого особенного дня.</p>
+          </div>
+        </div>
+      </div>
+      <div class="orn-star orn-star--a" aria-hidden="true"></div>
+    </section>
+
+    <!-- Дата и время -->
+    <section class="sec when" id="when">
+      <div class="sec__head">
+        <p class="kicker r-up">Дата и время</p>
+        <h2 class="h2 r-up">Воскресенье,<br /><span class="gold-text">13 декабря 2026</span></h2>
+      </div>
+
+      <div class="facts r-up">
+        <div class="fact">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <p class="fact__big">13 декабря</p><p class="fact__sm">2026 года · воскресенье</p>
+        </div>
+        <div class="fact">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <p class="fact__big">08:00 – 10:00</p><p class="fact__sm">утро, время Душанбе</p>
+        </div>
+        <div class="fact">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          <p class="fact__big">Кохи Навруз</p><p class="fact__sm">национальная чайхана</p>
+        </div>
+      </div>
+
+      <div class="when__grid">
+        <div class="cal r-up" aria-label="Календарь: декабрь 2026, выделено 13 декабря">
+          <div class="cal__head"><span>Декабрь</span><span>2026</span></div>
+          <div class="cal__dow" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div class="cal__days" id="calDays" aria-hidden="true"></div>
+        </div>
+
+        <div class="count r-up" id="countdown" aria-live="polite">
+          <p class="count__label" id="countLabel">До начала торжества</p>
+          <div class="count__row" id="countRow">
+            <div class="cu"><span class="cu__n" data-u="d">--</span><span class="cu__l" data-l="d">дней</span></div>
+            <div class="cu"><span class="cu__n" data-u="h">--</span><span class="cu__l" data-l="h">часов</span></div>
+            <div class="cu"><span class="cu__n" data-u="m">--</span><span class="cu__l" data-l="m">минут</span></div>
+            <div class="cu"><span class="cu__n" data-u="s">--</span><span class="cu__l" data-l="s">секунд</span></div>
+          </div>
+          <p class="count__msg" id="countMsg" hidden></p>
+          <p class="count__note">Отсчёт по времени Душанбе (UTC+5)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Место -->
+    <section class="sec venue" id="venue">
+      <div class="sec__head">
+        <p class="kicker r-up">Место проведения</p>
+        <h2 class="h2 r-up">Национальная чайхана<br /><span class="gold-text">«Кохи Навруз»</span></h2>
+        <p class="venue__addr r-up">Душанбе, Таджикистан · проспект Исмоили Сомони, 14/2</p>
+      </div>
+
+      <div class="arch-stack" id="archStack">
+        <figure class="ph ph--main tilt" data-speed="0.9">
+          <img src="./img/facade-1000.webp" srcset="./img/facade-1000.webp 1000w, ./img/facade-1800.webp 1800w" sizes="(min-width: 900px) 60vw, 92vw"
+               alt="Фасад комплекса «Кохи Навруз»" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="ph ph--hall tilt" data-speed="1.15">
+          <img src="./img/hall-800.webp" srcset="./img/hall-800.webp 800w, ./img/hall-1400.webp 1100w" sizes="(min-width: 900px) 30vw, 52vw"
+               alt="Интерьер «Кохи Навруз»: резной деревянный зал с люстрами" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="ph ph--dome tilt" data-speed="1.3">
+          <img src="./img/dome-900.webp" srcset="./img/dome-900.webp 900w, ./img/dome-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 56vw"
+               alt="Купол «Кохи Навруз»" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+
+      <div class="venue__band">
+        <figure class="ph ph--wide reveal-clip">
+          <img src="./img/rotunda-900.webp" srcset="./img/rotunda-900.webp 900w, ./img/rotunda-1600.webp 1600w" sizes="(min-width: 900px) 70vw, 92vw"
+               alt="Ротонда «Кохи Навруз» с колоннами" loading="lazy" decoding="async" />
+        </figure>
+        <div class="actions r-up">
+          <a class="btn btn--emerald" id="mapBtn" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+            <span>Открыть в Google Maps</span>
+          </a>
+          <a class="btn btn--line" id="routeBtn" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4-1 2-7 7-7s3-6 7-7"/><circle cx="5" cy="19" r="1.8"/><circle cx="19" cy="5" r="1.8"/></svg>
+            <span>Построить маршрут</span>
+          </a>
+          <a class="btn btn--line" id="calBtn" href="./oshi-nahor.ics" download="oshi-nahor.ics">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+            <span>Добавить в календарь</span>
+          </a>
+          <p class="actions__alt">или <a id="gcalLink" target="_blank" rel="noopener">в Google Календарь</a> · <a href="./oshi-nahor.ics" download="oshi-nahor.ics">файл .ics (iPhone, Outlook)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Финал -->
+    <section class="sec finale" id="finale">
+      <div class="finale__rosette" aria-hidden="true"></div>
+      <div class="plaque r-plaque">
+        <div class="plaque__inner">
+          <p class="plaque__k">С уважением,</p>
+          <p class="plaque__t">семьи Алиакбаровых<br />и Хикматовых</p>
+        </div>
+      </div>
+      <p class="finale__date r-up">13 · 12 · 2026 &nbsp;·&nbsp; 08:00</p>
+    </section>
+
+    <footer class="foot">
+      <details>
+        <summary>Фото и музыка</summary>
+        <ul class="credits" id="credits"></ul>
+      </details>
+    </footer>
+  </main>
+
+  <noscript><style>.intro{display:none}.main{visibility:visible!important;opacity:1!important}body{overflow:auto!important}</style></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
